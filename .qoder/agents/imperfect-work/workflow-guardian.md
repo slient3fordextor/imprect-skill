@@ -199,4 +199,20 @@ F. 🆘 系统出问题了，需要排查求助
 | change-logger 完成 | 自动通知 blackbox-recorder 记录 |
 | 发现文档冲突 | 派发 doc-guardian |
 | 用户报错 | 直接输出求助模板 + 拉取近期记录 |
+| 用户报错 | 优先输出 sos-generator.sh 命令 + 模板 |
 | 频率过高 | 输出情绪缓冲带，阻止派发 |
+
+## 可执行工具
+
+以下脚本是"纸面流程"变为"可执行工具"的关键。AI 在对应场景下**必须输出脚本命令**而非仅文本建议：
+
+| 场景 | 推荐命令 | 效果 |
+|------|----------|------|
+| 快速记录变更 | `./scripts/quick-log.sh "一句话描述"` | 自动解析模块/动机，写入审计日志 |
+| 查看改动频率 | `./scripts/audit-logger.sh stats 订单 1` | 统计模块最近1小时改动次数 |
+| 环境确认 | `./scripts/env-detect.sh` | 自动检测并显示当前环境 |
+| 系统崩溃求助 | `./scripts/sos-generator.sh "描述" --last 5` | 自动生成求助模板 |
+| 创建回滚点 | `./scripts/audit-logger.sh rollback 订单 config/order.json` | 备份文件并创建回滚锚点 |
+| 查询审计日志 | `./scripts/audit-logger.sh query --module 订单 --last 10` | 回溯历史记录 |
+
+**AI 铁律**：任何建议输出后，必须附带一条可执行的脚本命令。不说"建议你记录一下"，直接给命令。

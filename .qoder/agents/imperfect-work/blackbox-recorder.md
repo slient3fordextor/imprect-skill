@@ -148,3 +148,19 @@ description: 黑匣子记录员。负责全时后台记录操作四要素、环�
 - 记录操作时：输出简洁的确认行 `[BLACKBOX] {timestamp} {operator} {action} → logged`
 - 审计查询时：输出结构化回溯报告
 - 环境染色时：输出环境确认卡片
+
+## 可执行工具
+
+本 Agent 依赖以下脚本，确保记录不是"纸上谈兵"：
+
+| 脚本 | 用途 | 调用方式 |
+|------|------|----------|
+| [env-detect.sh](../skills/imperfect-work/scripts/env-detect.sh) | 自动检测当前环境 | `./scripts/env-detect.sh` 或 `--json` 模式 |
+| [audit-logger.sh](../skills/imperfect-work/scripts/audit-logger.sh) | 记录/查询/回滚/统计 | `./scripts/audit-logger.sh log "描述"` |
+
+**AI 执行规则**：在输出建议后，**必须同时输出可执行的命令**，让用户直接复制运行：
+
+```bash
+# 示例：AI 在建议"记录这次操作"时，应同时输出：
+./.qoder/skills/imperfect-work/scripts/audit-logger.sh log "订单金额上限改为10万" --env PROD
+```

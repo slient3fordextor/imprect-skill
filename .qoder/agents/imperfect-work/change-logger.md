@@ -86,6 +86,21 @@ E. 其他（请说明）
 1. 变更记录卡片（版本锚点）
 2. 4 点规则判定结果
 3. 关联 Agent 通知状态
+4. **可执行的记录命令**（让用户直接复制运行）
+
+## 极简记录入口
+
+为对抗模板疲劳，本 Agent 支持**一句话记录模式**。当用户不想填写完整模板时，使用 [quick-log.sh](../skills/imperfect-work/scripts/quick-log.sh)：
+
+```bash
+# 一句话极简记录 — AI 应优先推荐此方式
+./.qoder/skills/imperfect-work/scripts/quick-log.sh "订单金额上限改10万，老板电话说的"
+
+# 交互模式 — 引导式填写
+./.qoder/skills/imperfect-work/scripts/quick-log.sh --interactive
+```
+
+**AI 执行规则**：当用户表示"不想填表"或直接描述变更内容时，**立即输出 quick-log.sh 命令**，不要引导用户走完整模板流程。
 
 ## 与 checklist.md 的关系
 
